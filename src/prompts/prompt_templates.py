@@ -10,10 +10,23 @@ Now rewrite this original into {n} different search queries. Output only the que
 Original: {query}
 """
 
-ANSWER_PROMPT = """Based on the following documents, answer this question: {query}
+HISTORY_AWARE_PROMPT = """Rewrite the follow-up question as one standalone question.
+Use the chat history to replace words like "it", "they", "he", and "that".
+Return only the standalone question.
+
+Chat history:
+{history}
+
+Follow-up question: {question}
+"""
+
+ANSWER_PROMPT = """Chat history:
+{history}
+
+Question: {query}
 
 Documents:
 {documents}
 
-Provide a clear, helpful answer using only the information from these documents. If the documents do not contain the answer, say you do not know."""
+Answer the question using only these documents. Use the chat history to understand follow-up questions. If the documents do not contain the answer, say you do not know."""
 
